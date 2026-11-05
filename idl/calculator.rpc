@@ -1,0 +1,6 @@
+service Calculator {
+    i32 add(i32 a, i32 b);
+    i32 divide(i32 a, i32 b);
+    str echo(str text);
+    bytes reverse(bytes data);
+}
