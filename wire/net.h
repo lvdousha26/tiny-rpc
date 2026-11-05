@@ -4,6 +4,9 @@
 /* Borrowed from socket-lab. POSIX sockets are the real target; this shim only
    keeps the same sources buildable with MinGW-w64 on Windows. */
 
+/* The Makefile sets this on the command line. Keep this as a fallback for
+   manual gcc invocations, but on glibc a definition inside a header is too
+   late: <features.h> has already decided which POSIX bits to expose. */
 #if !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
 #define _POSIX_C_SOURCE 200809L
 #endif

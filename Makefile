@@ -9,6 +9,10 @@ ifeq ($(OS),Windows_NT)
 else
   LIBS = -lpthread
   EXE  =
+  # Defining this inside a header is too late on glibc: <features.h> has
+  # already been pulled in by <stdint.h> by then, and struct sigaction stays
+  # hidden. It has to be set before any header, i.e. on the command line.
+  CFLAGS += -D_POSIX_C_SOURCE=200809L
 endif
 
 CORE = wire/net.c wire/frame.c wire/buffer.c wire/protocol.c \
