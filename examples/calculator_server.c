@@ -19,13 +19,17 @@ static char *dup_string(const char *s)
 
 static int32_t h_add(int32_t a, int32_t b, int32_t *status)
 {
-    (void)status;
-    return a + b;
+    int64_t sum = (int64_t)a + b;
+    if (sum < INT32_MIN || sum > INT32_MAX) {
+        *status = RPC_STATUS_HANDLER_ERROR;
+        return 0;
+    }
+    return (int32_t)sum;
 }
 
 static int32_t h_divide(int32_t a, int32_t b, int32_t *status)
 {
-    if (b == 0) {
+    if (b == 0 || (a == INT32_MIN && b == -1)) {
         *status = RPC_STATUS_HANDLER_ERROR;
         return 0;
     }
