@@ -34,6 +34,19 @@ static int check_scalars(rpc_client_t *c)
     /* Remote errors arrive as a status, not as a transport failure. */
     CHECK(calculator_divide(c, 1, 0, &result, &status, 5000) == RPC_CALL_OK);
     CHECK(status == RPC_STATUS_HANDLER_ERROR);
+
+    /* Unrepresentable i32 results must leave the caller's value untouched. */
+    CHECK(calculator_add(c, INT32_MAX, 1, &result, &status, 5000) == RPC_CALL_OK);
+    CHECK(status == RPC_STATUS_HANDLER_ERROR && result == 42);
+    CHECK(calculator_add(c, INT32_MIN, -1, &result, &status, 5000) == RPC_CALL_OK);
+    CHECK(status == RPC_STATUS_HANDLER_ERROR && result == 42);
+    CHECK(calculator_divide(c, INT32_MIN, -1, &result, &status, 5000) == RPC_CALL_OK);
+    CHECK(status == RPC_STATUS_HANDLER_ERROR && result == 42);
+
+    CHECK(calculator_add(c, INT32_MAX - 1, 1, &result, &status, 5000) == RPC_CALL_OK);
+    CHECK(status == RPC_STATUS_OK && result == INT32_MAX);
+    CHECK(calculator_divide(c, INT32_MIN, 1, &result, &status, 5000) == RPC_CALL_OK);
+    CHECK(status == RPC_STATUS_OK && result == INT32_MIN);
     return failures == 0 ? 0 : -1;
 }
 
